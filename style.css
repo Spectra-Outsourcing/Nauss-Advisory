@@ -1,0 +1,185 @@
+/* Nauss Advisory – Stylesheet. Farben zentral in :root. */
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora.woff") format("woff");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --green: #1C816F;        /* Logo-Grün */
+  --green-btn: #5E9585;    /* Button-Grün wie bisherige Seite */
+  --green-btn-dark: #3F7364;
+  --grey-head: #6F6F6F;
+  --ink: #2B2B2B;
+  --text: #444;
+  --line: #D9D9D6;
+  --bg: #F3F4F6;
+  --band: #DCDAD5;
+  --white: #FFFFFF;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --max: 1140px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 18px; line-height: 1.65; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--green); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; margin: 0 0 .5em; color: var(--grey-head); }
+h1 { font-size: clamp(2.3rem, 5.5vw, 4.2rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+h3 { font-size: 1.3rem; color: var(--ink); }
+.g { color: var(--green); }
+.center { text-align: center; }
+.rule { width: 70%; max-width: 640px; height: 2px; background: var(--ink); margin: 6px auto 34px; border: 0; }
+
+/* Header */
+.site-header { background: var(--band); }
+.site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 116px; gap: 16px; }
+.site-header nav { display: flex; gap: 22px; font-size: .95rem; }
+.site-header nav a { color: var(--ink); text-decoration: none; }
+.site-header nav a:hover { color: var(--green); }
+.site-header .logo img { height: 92px; width: auto; }
+.site-header .right { justify-self: end; display: flex; gap: 20px; align-items: center; font-size: .95rem; }
+.site-header .right a { color: var(--ink); }
+@media (max-width: 820px) {
+  .site-header .wrap { grid-template-columns: auto 1fr; min-height: 84px; }
+  .site-header nav { display: none; }
+  .site-header .logo img { height: 62px; }
+  .site-header .right .login { display: none; }
+}
+
+/* Buttons – eckig wie bisher */
+.btn { display: inline-block; background: var(--green-btn); color: #fff; border: 2px solid var(--green-btn-dark);
+  padding: 14px 34px; text-decoration: none; font-size: 1.05rem; transition: background .15s; }
+.btn:hover { background: var(--green-btn-dark); }
+.btn.light { background: transparent; color: var(--green-btn-dark); }
+.btn.light:hover { background: #fff; }
+.btn.small { padding: 9px 18px; font-size: .92rem; }
+
+/* Sections */
+section { padding: 84px 0; scroll-margin-top: 10px; }
+section.white { background: var(--white); }
+section.band { background: var(--band); }
+@media (max-width: 700px) { section { padding: 56px 0; } }
+
+/* Hero */
+.hero { padding: 76px 0 70px; }
+.hero .wrap { display: grid; grid-template-columns: 1.35fr .8fr; gap: 60px; align-items: center; }
+.hero h1 .top { display: block; color: var(--grey-head); }
+.hero h1 .bottom { display: block; color: var(--green); }
+.hero .sub { font-size: 1.2rem; max-width: 620px; margin: 22px 0 32px; }
+.hero .sub strong { color: var(--ink); font-weight: 600; }
+.hero .meta { margin-top: 22px; font-size: .98rem; }
+.hero .meta .from { font-family: var(--serif); font-weight: 700; color: var(--green); font-size: 1.35rem; }
+.portrait { background: #fff; border: 1px solid var(--line); padding: 14px; }
+.portrait figcaption { padding: 14px 6px 4px; font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+.portrait figcaption span { display: block; margin-top: 8px; font-family: var(--sans); font-style: normal; font-size: .88rem; color: var(--grey-head); }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; gap: 36px; } .portrait { max-width: 380px; } }
+
+/* Diagramm */
+.diagram { margin-top: 10px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram-list { display: none; list-style: none; padding: 0; margin: 0; }
+.diagram-list li { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green); padding: 16px 18px; margin-bottom: 12px; }
+.diagram-list b { display: block; color: var(--ink); }
+.diagram-list span { color: var(--green); font-size: .95rem; }
+@media (max-width: 760px) { .diagram svg { display: none; } .diagram-list { display: block; } }
+
+/* Bild + Liste */
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.split img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.split.reverse > :first-child { order: 2; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 30px; } .split.reverse > :first-child { order: 0; } }
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.list b { color: var(--ink); }
+.list .g { font-weight: 600; }
+
+/* Zwei Modelle */
+.models { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+@media (max-width: 860px) { .models { grid-template-columns: 1fr; } }
+.box { background: #fff; border: 2px solid #555; padding: 34px 36px; box-shadow: 3px 3px 0 rgba(0,0,0,.08); }
+.box h3 { font-family: var(--sans); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.3rem); color: #3A3A3A; text-align: center; margin-bottom: 18px; }
+.box h3 .g { color: var(--green); }
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { padding: 6px 0 6px 30px; position: relative; font-size: 1.05rem; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--ink); font-weight: 700; }
+
+/* Preise */
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 10px; }
+@media (max-width: 900px) { .prices { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; } }
+.price { background: #fff; border: 1.5px solid var(--green); padding: 34px 26px 30px; text-align: center; }
+.price.featured { border-width: 3px; }
+.price h3 { color: var(--green); font-family: var(--sans); font-size: 1.9rem; margin-bottom: 10px; }
+.price .size { font-family: var(--serif); border-top: 2px solid var(--ink); padding-top: 10px; margin: 0 20px 16px; }
+.price .amount { font-weight: 700; font-size: 1.55rem; color: var(--ink); }
+.price .amount small { font-weight: 400; font-size: 1rem; }
+.price p { margin: 8px 0 22px; }
+.addons { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+@media (max-width: 900px) { .addons { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; } }
+.addon { border: 1.5px dashed var(--green-btn-dark); padding: 20px 24px; text-align: center; background: rgba(255,255,255,.5); }
+.addon b { display: block; font-family: var(--serif); font-size: 1.6rem; color: var(--green); }
+.scope { background: #fff; border: 1px solid var(--line); padding: 30px 36px; max-width: 820px; margin: 40px auto 0; }
+.scope h3 { text-align: center; font-family: var(--serif); color: var(--grey-head); font-size: 1.7rem; }
+.fine { font-size: .9rem; color: var(--grey-head); text-align: center; margin-top: 18px; }
+
+/* Ablauf */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.step { padding: 22px 20px 0 0; }
+.step .n { font-family: var(--serif); font-size: 2.4rem; color: var(--green); line-height: 1; }
+.step b { display: block; color: var(--ink); margin: 8px 0 4px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; gap: 10px 20px; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+/* Warum */
+.why { max-width: 860px; margin: 0 auto; padding-left: 1.4em; font-size: 1.08rem; }
+.why li { margin-bottom: 12px; }
+.why li::marker { color: var(--ink); }
+.why .g { font-weight: 600; }
+
+/* FAQ */
+.faq { max-width: 860px; margin: 0 auto; }
+.faq details { background: #fff; border: 1px solid var(--line); margin-bottom: 12px; padding: 18px 22px; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--green); font-size: 1.4rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq .a { padding-top: 12px; }
+.faq .a ul, .faq .a ol { padding-left: 22px; margin: 6px 0; }
+
+/* Kontakt */
+.contact .row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 26px 0 16px; }
+.contact .note { font-size: .9rem; color: var(--grey-head); }
+
+/* Wechsel */
+.switch { background: var(--green); color: #fff; padding: 34px 0; }
+.switch .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.switch p { margin: 0; font-size: 1.12rem; }
+.switch .btn { background: #fff; color: var(--green); border-color: #fff; }
+.switch .btn:hover { background: var(--bg); }
+
+/* Footer */
+.site-footer { background: var(--band); padding: 34px 0; font-size: .95rem; }
+.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; align-items: center; }
+.site-footer a { color: var(--ink); margin-right: 18px; }
+.site-footer .small { color: var(--grey-head); font-size: .88rem; }
+
+/* Rechtliches */
+.legal { padding: 60px 0 80px; }
+.legal .wrap { max-width: 820px; }
+.legal h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.legal h2 { font-size: 1.35rem; margin-top: 1.8em; color: var(--ink); }
+
+/* Mensch + Software */
+.combo { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 0 0 30px; max-width: 640px; }
+.combo div { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green); padding: 14px 16px; font-size: .92rem; line-height: 1.45; }
+.combo b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 4px; }
+.combo .plus { align-self: center; font-family: var(--serif); font-size: 2rem; color: var(--green); }
+@media (max-width: 560px) { .combo { grid-template-columns: 1fr; } .combo .plus { justify-self: center; line-height: 1; } }
+.intro { max-width: 720px; margin: -10px auto 30px; }
+.price .net { font-size: .92rem; color: var(--grey-head); margin-top: 2px; }
+.addon b { margin-bottom: 2px; }
